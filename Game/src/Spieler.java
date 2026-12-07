@@ -1,21 +1,17 @@
 public class Spieler {
-
-    //Attributes (Zustand)
     public String name;
     public int leben;
-    public int attakDameg;
+    public int schaden;
 
-    //Constructors (übergabe)
-    public Spieler(String name, int leben, int attakDameg) {
+    public Spieler(String name, int leben, int schaden) {
         this.name = name;
         this.leben = leben;
-        this.attakDameg = attakDameg;
+        this.schaden = schaden;
     }
 
-    //Methoden (Verhalten)
     public void attack(Gegner ziel) {
-        ziel.leben -= attakDameg;
-        System.out.println(name + " hits " + ziel.name + " for " + attakDameg + " damage!");
+        ziel.leben = ziel.leben - schaden;
+        System.out.println(name + " greift an und macht " + schaden + " Schaden.");
     }
 
     public boolean istAmLeben() {
@@ -23,6 +19,6 @@ public class Spieler {
     }
 
     public String lebensanzeige() {
-        return name + ": " + leben;
+        return name + ": " + leben + " Leben";
     }
 }

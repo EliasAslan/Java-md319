@@ -4,23 +4,26 @@ public class Main {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
-        Spieler player = new Spieler("Stev", 10, 2);
-        Gegner enemy = new Gegner("Zombie", 10, 4);
+        Spieler spieler = new Spieler("Stev", 10, 2);
+        Gegner gegner = new Gegner("Zombie", 10, 4);
 
-        while (player.istAmLeben() && enemy.istAmLeben()) {
-            System.out.println(player.lebensanzeige());
-            System.out.println(enemy.lebensanzeige());
-            System.out.println("Press Enter to attack!");
+        while (spieler.istAmLeben() && gegner.istAmLeben()) {
+            System.out.println(spieler.lebensanzeige());
+            System.out.println(gegner.lebensanzeige());
+            System.out.println("Druecke Enter zum Angreifen.");
             input.nextLine();
 
-            player.attack(enemy);
-            if (enemy.istAmLeben()) {
-                enemy.attack(player);
+            spieler.attack(gegner);
+
+            if (gegner.istAmLeben()) {
+                gegner.attack(spieler);
             }
         }
 
-        System.out.println(player.istAmLeben()
-                ? "You defeated " + enemy.name + "!"
-                : "You were defeated.");
+        if (spieler.istAmLeben()) {
+            System.out.println("Du hast " + gegner.name + " besiegt!");
+        } else {
+            System.out.println("Du bist besiegt worden.");
+        }
     }
 }
