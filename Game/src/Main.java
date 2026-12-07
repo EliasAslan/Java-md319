@@ -4,6 +4,30 @@ public class Main {
     public static void main(String[] args) {
 
         Scanner input = new Scanner(System.in);
+
+        //Objekte erstelle
+        Spieler stev = new Spieler("Stev", 10, 3);
+        Gegner zombi = new Gegner("Zombi", 10, 2);
+
+        // Szenario 3: Kampf
+        while (stev.istAmLeben() && zombi.istAmLeben()) {
+            System.out.println(stev.lebensanzeige());
+            System.out.println(zombi.lebensanzeige());
+            System.out.println("Press Enter to attack!");
+            input.nextLine();
+
+            stev.attak(zombi);
+            if (zombi.istAmLeben()) {
+                zombi.attak(stev);
+            }
+        }
+
+        // Ergebnis
+        if (stev.istAmLeben()) {
+            System.out.println("You defeated " + zombi.name + "!");
+        } else {
+            System.out.println("du bist tot.");
+        }
         boolean amLeben = true;
         int leben = 3;
         int szenario = 1;
@@ -66,6 +90,6 @@ public class Main {
 
 
         }
-
+        */
     }
 }
