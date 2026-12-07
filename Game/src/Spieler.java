@@ -1,4 +1,4 @@
-public class Gegner {
+public class Spieler {
 
     //Attributes (Zustand)
     public String name;
@@ -6,14 +6,14 @@ public class Gegner {
     public int attakDameg;
 
     //Constructors (übergabe)
-    public Gegner(String name, int leben, int attakDameg) {
+    public Spieler(String name, int leben, int attakDameg) {
         this.name = name;
         this.leben = leben;
         this.attakDameg = attakDameg;
     }
 
     //Methoden (Verhalten)
-    public void attak(Spieler ziel) {
+    public void attack(Gegner ziel) {
         ziel.leben -= attakDameg;
         System.out.println(name + " hits " + ziel.name + " for " + attakDameg + " damage!");
     }
