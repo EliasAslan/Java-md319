@@ -23,6 +23,6 @@ public class Spieler {
     }
 
     public String lebensanzeige() {
-        return name + ": " + "|".repeat(Math.max(leben, 0));
+        return name + ": " + leben;
     }
 }

@@ -2,8 +2,8 @@ public class Main {
     public static void main(String[] args) {
 
         //Objekte erstelle
-        Spieler stev = new Spieler("Stev", 10, 3);
-        Gegner zombi = new Gegner("Zombi", 10, 2);
+        Spieler stev = new Spieler("Stev", 10, 2);
+        Gegner zombi = new Gegner("Zombi", 10, 4);
 
         // Szenario 3: Kampf
         while (stev.istAmLeben() && zombi.istAmLeben()) {
