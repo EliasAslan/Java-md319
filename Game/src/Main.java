@@ -38,8 +38,6 @@ public class Main {
             //überpfüft ob tot
 
 
-
-
             //hir arbeitet Elias
             Random rand = new Random();
 
@@ -70,7 +68,7 @@ public class Main {
                 String choice = input.nextLine();
                 if (choice.equals("1")) {
                     System.out.println("you did 15 damage");
-                }else if (choice.equals("2")) {
+                } else if (choice.equals("2")) {
                     break;
                 }
                 if (enemy == 1) {
@@ -90,6 +88,5 @@ public class Main {
 
 
         }
-        */
     }
 }
